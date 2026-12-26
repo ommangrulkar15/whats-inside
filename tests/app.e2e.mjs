@@ -44,6 +44,11 @@ test('it opens and reads a new pack without internet', async () => {
   await x.p.context().setOffline(true); await x.p.goto(url); await x.p.getByRole('button', { name: /^Scan/ }).first().waitFor()
   await read(/Butter biscuits/); assert.deepEqual(x.errors, []); await x.close()
 })
+test('every demo screen says it is a demo', async () => {
+  const x = await phone(); const sign = x.p.locator('.demo-tag'); await sign.getByText('Demo page').waitFor()
+  await x.p.getByRole('button', { name: 'Settings' }).click(); assert.ok(await sign.isVisible())
+  assert.ok(await x.p.evaluate(() => document.documentElement.scrollHeight <= innerHeight), 'the page itself scrolls'); await x.close()
+})
 test('the star on the front leads to its note', async () => {
   const x = await phone(); await kitchen(x); await open(x, 'Badam milk mix')
   await x.p.getByRole('button', { name: 'Turn it to the front' }).click(); await x.p.getByRole('button', { name: /Follow the/ }).click()

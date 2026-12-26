@@ -182,3 +182,9 @@ h3 small { font-family: var(--body); font-weight: 400; color: var(--mute); }
 .whyten { border-radius: 20px; background: var(--sunk); } .whyten summary { display: flex; align-items: center; min-height: 52px; padding: 8px 16px; font-weight: 700; cursor: pointer; } .whyten p { padding: 0 16px 16px; }
 .saltbar .spoons { margin: 4px 0 6px; } .saltbar .spoons i { height: 40px; margin: 0; border-radius: 0; background: none; overflow: visible; }
 .only-print { padding: 20px 20px 8px; }
+
+/* says on every screen that this is a demo: a strip on phones, a sign beside the phone on a computer */
+.demo-tag { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 12px; background: #d6f26a; color: #10231a; font-size: 14px; line-height: 1.2; white-space: nowrap; }
+.demo-tag ~ .phone:not([data-sized]) { height: calc(100dvh - 36px); } .demo-tag:has(~ .phone[data-sized]) { position: fixed; inset: 0 0 auto; }
+@media (min-width: 900px) { .demo-tag:has(~ .phone[data-sized]) { inset: 100px auto auto 28px; display: block; height: auto; width: 210px; padding: 0; background: none; color: #fff; font-size: 17px; line-height: 1.35; white-space: normal; } .demo-tag:has(~ .phone[data-sized]) b { display: block; margin-bottom: 6px; font: 700 46px/1 var(--head); color: #d6f26a; white-space: nowrap; } }
+@media (min-width: 1100px) { .peek img:nth-child(1) { left: 17vw; bottom: 5vh; width: min(10vw, 19vh); } }

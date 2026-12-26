@@ -12,7 +12,7 @@ import { Correct, DateSheet, EatSheet, IngredientsSheet, Line, MarkSheet, MoreSh
 import { canReadBarcode, lookUp, listBox, readBarcode, readPhotos, thumb, type Reading, type Spot } from './read.ts'
 
 /** The way out on a phone. Hidden in the copy that already sits inside the website. */
-const Out = () => DEMO ? null : <a className="out" href="/"><Globe />Demo. Back to website</a>
+const Out = () => DEMO ? null : <a className="out" href="/"><Globe />Back to website</a>
 const spring = { type: 'spring', stiffness: 300, damping: 26 } as const
 const when = (p: Pack) => { const n = left(p); if (!p.text.trim()) return 'Not read yet'; return n === undefined ? 'No date yet' : n < 0 ? `${-n} days past` : n === 0 ? 'Today' : n === 1 ? '1 day left' : `${n} days left` }
 const short = (p: Pack, people: Person[]) => { const v = judge(p, people), r = v.rows.find((x) => x.flag); return r?.text ?? firstIngredient(p.text)?.replace(/^/, 'First: ') ?? 'Open to see more' }

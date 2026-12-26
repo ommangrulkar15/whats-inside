@@ -16,7 +16,7 @@
 .belt { margin-top: -1px; padding-top: 0; background: linear-gradient(var(--field) 30px, transparent 0); }
 
 /* the photo cards hang over the green; the 0 card is light so it stands out on white and on green */
-.zero { background: var(--leaf); color: var(--on-lens); } .zero b { color: var(--field); } .zero p { color: #33493d; }
+.marks { display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; background: var(--leaf); color: var(--on-lens); } .marks svg { width: min(100%, 300px); margin: 0 0 auto; } .marks p { color: #33493d; }
 .what { padding-bottom: 0; background: linear-gradient(transparent calc(100% - 150px), var(--field) 0); }
 section.play { margin-top: -1px; padding: 0; background: var(--field); }
 .play .panel { border-radius: 0; background: none; }
