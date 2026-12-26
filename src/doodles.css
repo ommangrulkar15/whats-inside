@@ -1,0 +1,9 @@
+.doodles { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; color: #d6f26a; --px: 0; --py: 0; }
+.doodles span { position: absolute; opacity: .34; transform: translate(-50%, -50%) translate(calc(var(--px) * var(--d)), calc(var(--py) * var(--d))); transition: transform .8s cubic-bezier(.2, .8, .3, 1); }
+.doodles span:nth-child(3n) { opacity: .2; } .doodles span:nth-child(4n) { color: #fff; }
+.doodles span svg { width: var(--s); height: var(--s); rotate: var(--r); } .doodles svg * { stroke-dasharray: 80; }
+@media (prefers-reduced-motion: no-preference) { .doodles svg * { animation: draw 1.6s var(--w) ease-out backwards; } .doodles svg { animation: bob var(--t) var(--w) ease-in-out infinite alternate paused; } .doodles[data-drift] svg { animation-play-state: running; } }
+@keyframes draw { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
+@keyframes bob { from { translate: 0 -10px; } to { translate: 6px 14px; rotate: calc(var(--r) + 10deg); } }
+.pausebtn { display: none; } .pausebtn svg { width: 18px; height: 18px; }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) { .pausebtn { position: fixed; z-index: 2; left: 28px; bottom: 24px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 99px; background: #0a1f16; color: #fff; font-weight: 700; } }

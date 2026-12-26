@@ -1,0 +1,96 @@
+/* One page, not stacked boxes: no section is a rounded card, and something always crosses from one section into the next. Delete the import to undo. */
+
+/* hero and Pick up any pack share one green ground; the packs spill past the first screen */
+.scene { background: var(--field); overflow-x: clip; }
+.hero { height: 100svh; margin: 0; border-radius: 0; overflow: visible; background: radial-gradient(70% 50% at 50% 46%, #1a5a42, transparent); }
+/* the horizon: the rays end at the bottom of the first screen and only go up */
+.sky { position: absolute; inset: 0; z-index: -1; overflow: clip; } .sky.glow { z-index: -2; } .sky.glow::after { content: ''; position: absolute; inset: 72% 0 -1px; background: linear-gradient(transparent, var(--field) 94%); } .sky[data-rest='true'] .rays::before { animation-play-state: paused; }
+
+.rays::after { content: ''; position: absolute; width: min(150svh, 130vw); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(214 242 106 / .34) 40%, transparent); }
+.pickup { margin-top: 22svh; }
+.stick { padding: 0; }
+.pk-in { border-radius: 0; background: radial-gradient(40vw 46svh at 48% 53%, #1f6549, transparent); }
+.pk-photo { inset: 0 0 0 auto; width: 46%; border-radius: 0; background: none; mask: linear-gradient(90deg, transparent, rgb(0 0 0 / .1) 12%, rgb(0 0 0 / .55) 32%, #000 58%), linear-gradient(transparent, #000 22% 78%, transparent); mask-composite: intersect; }
+
+/* the word pills sit on the edge between green and white */
+.belt { margin-top: -1px; padding-top: 0; background: linear-gradient(var(--field) 30px, transparent 0); }
+
+/* the photo cards hang over the green; the 0 card is light so it stands out on white and on green */
+.zero { background: var(--leaf); color: var(--on-lens); } .zero b { color: var(--field); } .zero p { color: #33493d; }
+.what { padding-bottom: 0; background: linear-gradient(transparent calc(100% - 150px), var(--field) 0); }
+section.play { margin-top: -1px; padding: 0; background: var(--field); }
+.play .panel { border-radius: 0; background: none; }
+
+/* soft mint that comes and goes */
+section.never { padding: 0; } .never .panel { border-radius: 0; color: var(--on-lens); background: linear-gradient(transparent, var(--mint) 22% 78%, transparent); } .never .script { color: var(--field); } .never b { background-image: linear-gradient(#7aa51e 0 0); } .never li > span { color: #33493d; }
+
+/* the last photo fades in from the page and runs on into the footer */
+.last { margin: 0; border-radius: 0; background: linear-gradient(transparent, #0a1e14 45%); } .last .photo { mask: linear-gradient(transparent, #000 38%); } .last .photo::after { background: linear-gradient(transparent 55%, #0a1e14), linear-gradient(90deg, rgb(10 30 20 / .9) 30%, rgb(10 30 20 / .3) 85%); }
+footer { position: relative; margin-top: -2px; background: #0a1e14; color: #fff; } footer .src { color: #cfe0b4; } .word { color: var(--lens); }
+
+@media (max-width: 900px) {
+  .pickup { margin-top: 12svh; } .rays::before { opacity: .2; }
+  .pk-photo { left: 24%; right: 0; width: auto; top: 20%; bottom: 31%; }
+  .what { background: linear-gradient(transparent calc(100% - 100px), var(--field) 0); }
+}
+@media (max-height: 500px) and (orientation: landscape) { .pickup { margin-top: 60svh; } .pk-photo { left: auto; width: 42%; top: 0; bottom: 0; } }
+
+/* the hand-over from the hero: .fly carries the bread across, over everything it passes */
+.hero { z-index: 2; } .trio, .fly { pointer-events: none; } .pkb { pointer-events: auto; } .fly { position: absolute; inset: 0; }
+
+/* no empty corners: the 100 packs stand beside their headline, the facts are three equal cards, the lists stand beside theirs */
+.facts { gap: var(--gap); align-items: stretch; } .facts p { max-width: none; padding: clamp(22px, 2.4vw, 36px); border-radius: 28px; background: var(--sunk); font-size: 18px; } .facts p:first-child { background: var(--lens); color: var(--on-lens); } .facts p:last-child { background: var(--mint); } .facts b { font-size: clamp(38px, 4vw, 60px); margin-bottom: 10px; }
+@media (min-width: 901px) {
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .problem .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 72px) clamp(40px, 6vw, 96px); align-items: center; } .problem .split { display: block; } .problem .lead { margin-top: 32px; max-width: 34ch; } .problem .crowd { grid-template-columns: repeat(10, 1fr); gap: clamp(6px, .7vw, 11px); margin: 0; } .problem .crowd svg { width: 74%; justify-self: center; } .problem .facts { grid-column: 1 / -1; }
+  .status .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 40px clamp(32px, 4vw, 64px); align-items: start; } .status h2 { font-size: clamp(52px, 6.2vw, 100px); } .status .cols { margin: 0; }
+}
+
+/* on wide screens the products spread across the hero instead of crowding in the middle */
+@media (min-width: 901px) and (min-height: 501px) {
+  .t1 { width: 104%; left: -146%; top: -42.5%; rotate: -15deg; } .t4 { width: 40%; left: -62%; top: 30.7%; rotate: -10deg; }
+  .t3 { width: 62%; right: -74%; top: 16.5%; rotate: 9deg; } .t2 { width: 35%; right: -130%; top: -41.3%; rotate: 30deg; }
+}
+
+/* wide windows have room beside MADE BIG, so the products scatter over the whole hero. Positions are the pack's centre, measured from the middle and from the hero's floor */
+@media (min-width: 901px) and (min-height: 501px) and (min-aspect-ratio: 17/10) {
+  .hero { --floor: calc(var(--pw) * .26); } .trio :is(.t1, .t2, .t3, .t4) { top: auto; right: auto; }
+  .t1 { width: 20vw; left: calc(50% - 51vw); bottom: calc(var(--floor) + 50svh - 3.9vw); rotate: -62deg; }
+  .t2 { width: 7.2vw; left: calc(50% + 37.9vw); bottom: calc(var(--floor) + 54svh - 9.9vw); rotate: 18deg; }
+  .t3 { width: 12.5vw; left: calc(50% + 16.75vw); bottom: calc(var(--floor) + 23svh - 8.5vw); rotate: 10deg; }
+  .t4 { --w: min(9vw, 16.5svh); width: var(--w); left: calc(50% - 22.5vw - var(--w) / 2); bottom: calc(var(--floor) + 27svh - var(--w) * 1.15); rotate: -10deg; }
+}
+
+/* "Small print," always clears the menu, even in a short window */
+@media (min-width: 901px) and (min-height: 501px) { .hero .big { top: max(112px, 13.5svh); } .hero .sm { font-size: clamp(34px, 6.4svh, 64px); } .hero .mb { font-size: min(calc(min(88vw, 1560px) / var(--fw)), calc(26svh / var(--fc))); } .hero h1 { gap: 1.2svh; } .hero .hand { margin-top: 1.2svh; } }
+
+.soon img { left: auto; right: 9%; top: 8%; width: auto; height: 74%; rotate: 8deg; }
+
+/* the hero sentence is set like the app's headings, so it pairs with MADE BIG */
+.hero .hero-say { max-width: min(32ch, 20.5vw); font: 700 clamp(20px, 1.62vw, 28px)/1.24 'Archivo Narrow', 'Arial Narrow', sans-serif; letter-spacing: .005em; }
+@media (max-height: 500px) and (orientation: landscape) { .hero .hero-say { font-size: 18px; } }
+@media (max-width: 900px) and (min-height: 501px) { .hero .hero-say { max-width: 32ch; } }
+
+/* the website and the app fade into each other */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+
+/* review fixes: nothing covers the words, and nothing in the lens is cut */
+@media (max-width: 1100px) { .soon img { top: 4%; right: 6%; height: 50%; width: auto; } }
+@media (max-width: 600px) { .soon img { height: 42%; right: 4%; } .soon { min-height: 290px; } }
+.tail { display: contents; } @media (max-width: 900px) { .tail { display: none; } }
+.raystop { width: 48px; height: 48px; }
+
+/* what it is, and what it is not */
+.only-grid { display: grid; grid-template-columns: .8fr 1.1fr 1fr; gap: var(--gap); margin-top: clamp(48px, 5vw, 76px); } .only-grid > div { padding: clamp(24px, 2.6vw, 40px); border-radius: 32px; } .only h3 { margin-bottom: 20px; } .only ul { display: grid; gap: 14px; font-size: 20px; line-height: 1.35; } .only-grid > div > p { margin-top: 26px; font-size: 17px; }
+.only-pack { display: grid; justify-items: center; align-content: space-between; background: var(--lens); color: var(--on-lens); } .only-pack img { width: min(100%, 250px); height: auto; rotate: -4deg; filter: drop-shadow(0 18px 18px rgb(16 35 26 / .3)); } .only-pack p { font-weight: 700; text-align: center; }
+.only-does { background: var(--mint); } .only-does li { padding-left: 22px; border-left: 4px solid var(--field); }
+.only-not { background: var(--on-lens); color: #fff; } .only-not li { display: flex; align-items: center; gap: 12px; font: 400 clamp(26px, 2.3vw, 36px)/1.1 var(--big); text-transform: uppercase; } .only-not svg { width: 26px; height: 26px; flex: none; color: var(--lens); stroke-width: 3; } .only-not p { color: #cfe0b4; }
+
+/* five versions, on Radix Tabs */
+.vtabs button { position: relative; width: 56px; min-height: 56px; padding: 0; text-align: center; } .vtabs button span { position: relative; } .vtabs button i { position: absolute; inset: 0; border-radius: 99px; background: var(--field); } .vtabs [data-state='active'] { color: #fff; } .versions .say > [role='tabpanel'] { min-height: 200px; } .versions small { display: block; margin-bottom: 6px; font-size: 16px; font-weight: 700; color: var(--mute); }
+
+/* sources */
+.sources { padding-top: 0; } .sources li { padding: 22px 0; border-top: 1px solid var(--line); } .sources li h3 { font-size: 22px; } .sources li p { margin: 8px 0; } .sources li a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-underline-offset: 4px; }
+@media (max-width: 900px) { .only-grid { grid-template-columns: minmax(0, 1fr); margin-top: 28px; } .only-pack img { width: 180px; } .vtabs button { width: 48px; min-height: 48px; padding: 0; } .versions .say > [role='tabpanel'] { min-height: 160px; } }
+@media (min-width: 901px) { .sources .split { align-items: start; } .sources .title { position: sticky; top: 130px; } }
+.play .say > .lead { margin-top: 26px; max-width: 34ch; }
