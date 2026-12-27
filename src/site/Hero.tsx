@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { Pause, Play } from 'lucide-react'
-import { Pill } from './parts.tsx'
+import { APP, Pill } from './parts.tsx'
 import './hero.css'
 
 /** Front and back of each pack, and the print the glass finds there. `at` is where that print sits, `tilt` matches the CSS. */
@@ -54,6 +54,6 @@ export function Hero() {
     <div className="trio" role="group" aria-label="Five food packs. Choose one to read its small print.">{PACKS.slice(0, 3).map(pack)}<div className="fly">{pack(BREAD)}</div>{pack(CHIPS)}</div>
     <motion.div className="glass" style={{ x: sx, y: sy }} aria-hidden><div ref={glass} data-away={away || undefined} data-small={!on || undefined}><i /><div data-clear={!say || undefined}>{on && (lost ? <p key="lost"><b>Where is it?</b>Try the corner</p> : <p key={on.id}>{on.above}<b data-long={on.key.length > 28 || undefined}>{on.key}</b><span className="tail">{on.below}</span></p>)}</div></div></motion.div>
     <p className="sr" aria-live="polite">{say && touched.current ? `${on.name} prints: ${on.key}` : ''}</p>
-    <Pill href="/app/" kind="lime">Try the demo</Pill>
+    <Pill href={APP} kind="lime">Open the app</Pill>
     <button type="button" className="raystop" aria-label={stop ? 'Move the light' : 'Stop the light'} onClick={() => setStop(!stop)}>{stop ? <Play /> : <Pause />}</button></section>
 }

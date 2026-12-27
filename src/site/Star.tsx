@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
-import { Orb, Title } from './parts.tsx'
+import { APP, Orb, Title } from './parts.tsx'
 import './star.css'
 
 /** Where the lens rests on each side, in parts of the pack: the star, then the note. */
@@ -42,7 +42,7 @@ export function Star() {
   const leave = () => { over.current = false; tx.set(0); ty.set(0); home(back) }
   return <section className="star" id="star"><div className="wrap">
     <div className="star-say"><Title lines={['The front sells,', 'the back tells']} script="follow the star" />
-      <p className="lead">See a small * on a pack? It leads to a note, often in tiny print on the back. The demo points it out, then puts both sides together.</p>
+      <p className="lead">See a small * on a pack? It leads to a note, often in tiny print on the back. The app points it out, then puts both sides together.</p>
       <div className="star-two"><p><small>Front says</small><mark>Badam Milk*</mark></p><motion.p initial={false} animate={{ opacity: seen ? 1 : 0, y: seen || still ? 0 : 14 }} transition={{ delay: seen ? 0.35 : 0 }}><small>The * leads here</small><mark>Moomeadow is only a brand name and does not represent its true nature.</mark></motion.p></div></div>
     <div className="star-pack">
       <button ref={pack} type="button" aria-label={`Badam Milk pack, ${SIDES[+back]}. Turn it over`} onClick={() => { if (swiped.current) { swiped.current = false; return } flip() }} onPointerMove={move} onPointerLeave={leave}
@@ -51,5 +51,5 @@ export function Star() {
         <motion.i style={{ left, top }} aria-hidden><span ref={lens}>{SIDES.map((s, k) => <motion.img key={s} src={`/img/l-moo-${s}.webp`} alt="" loading="lazy" draggable={false} style={{ x: ix, y: iy, opacity: k ? rear : front, width: `calc(var(--w) * ${ZOOM})` }} />)}</span></motion.i></button>
       <p className="star-hint"><span className="fine">Move over the pack to read it. Click to turn it.</span><span className="touch">Tap or swipe the pack to turn it.</span></p></div>
     <ul className="star-more"><li><h3>In your day</h3><p><b>20 g</b> of added sugar in this whole pack. About 4 teaspoons.</p></li><li><h3>The serving</h3><p>The pack counts <b>25 g</b> as one serving. It holds 4.</p></li><li><h3>Sugar’s other names</h3><p>Here it is printed under <b>3 names</b>: sugar, glucose syrup and invert syrup.</p></li></ul>
-    <p className="star-try"><a href="/app/">Try the demo on your own pack <Orb /></a></p></div></section>
+    <p className="star-try"><a href={APP}>Try it on your own pack <Orb /></a></p></div></section>
 }

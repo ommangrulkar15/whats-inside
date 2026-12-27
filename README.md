@@ -1,8 +1,10 @@
 # What's Inside? Small print, made big
 
-An interactive demo that reads the back of a food pack and makes the serious line big, for each person at home. It is a student UI/UX project, **not a finished app**. The real app is planned for later.
+An interactive demo that reads the back of a food pack and makes the serious line big, for each person at home. It is a student UI/UX project. This repository holds the website and the **demo**. The real app, still an early version, is here: https://github.com/ommangrulkar15/whats-inside-app
 
-**Live demo:** https://ommangrulkar15.github.io/whats-inside/
+**Website and demo:** https://ommangrulkar15.github.io/whats-inside/
+
+**The app:** https://ommangrulkar15.github.io/whats-inside-app/
 
 ![The website](public/img/lens.webp)
 
